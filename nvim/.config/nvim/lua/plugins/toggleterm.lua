@@ -9,7 +9,7 @@ return {
       start_in_insert = true,
       insert_mappings = true,
       terminal_mappings = true,
-      direction = 'horizontal', -- or "vertical" | "float" | "tab"
+      direction = 'float', -- or "vertical" | "float" | "tab"
       close_on_exit = true,
       shell = vim.o.shell,
     }

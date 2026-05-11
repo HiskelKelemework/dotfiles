@@ -1,62 +1,65 @@
 return {
-  "nvim-treesitter/nvim-treesitter",
-  event = { "BufReadPost", "BufNewFile" },
-  build = ":TSUpdate",
+  'nvim-treesitter/nvim-treesitter',
+  -- nvim-treesitter main must load before ftplugins call vim.treesitter.start();
+  -- lazy-loading leaves only Nvim's bundled parser on rtp → query/parser mismatch (e.g. lua `operator`).
+  lazy = false,
+  branch = 'main',
+  build = ':TSUpdate',
   dependencies = {
-    "windwp/nvim-ts-autotag",
+    'windwp/nvim-ts-autotag',
   },
   config = function()
-    -- import nvim-treesitter plugin
-    local treesitter = require("nvim-treesitter.configs")
+    local langs = {
+      'json',
+      'html',
+      'javascript',
+      'typescript',
+      'tsx',
+      'yaml',
+      'css',
+      'prisma',
+      'markdown',
+      'markdown_inline',
+      'svelte',
+      'graphql',
+      'bash',
+      'lua',
+      'vim',
+      'dockerfile',
+      'gitignore',
+      'query',
+      'vimdoc',
+      'c',
+      'elixir',
+      'gleam',
+      'rust',
+    }
 
-    -- configure treesitter
-    treesitter.setup({ -- enable syntax highlighting
-      highlight = {
-        enable = true,
-      },
-      fold = { enable = true },
-      -- enable indentation
-      indent = { enable = true },
-      -- enable autotagging (w/ nvim-ts-autotag plugin)
-      autotag = {
-        enable = true,
-      },
-      -- ensure these language parsers are installed
-      ensure_installed = {
-        "json",
-        "html",
-        "javascript",
-        "typescript",
-        "tsx",
-        "yaml",
-        "html",
-        "css",
-        "prisma",
-        "markdown",
-        "markdown_inline",
-        "svelte",
-        "graphql",
-        "bash",
-        "lua",
-        "vim",
-        "dockerfile",
-        "gitignore",
-        "query",
-        "vimdoc",
-        "c",
-        "elixir",
-        "gleam",
-        "rust",
-      },
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          init_selection = "<C-space>",
-          node_incremental = "<C-space>",
-          scope_incremental = false,
-          node_decremental = "<bs>",
-        },
-      },
+    local install_dir = vim.fn.stdpath('data') .. '/site'
+    require('nvim-treesitter').setup {
+      install_dir = install_dir,
+    }
+    -- Queries live under install_dir/queries; until they're copied here Nvim falls back to
+    -- $VIMRUNTIME/queries while the parser comes from nvim-treesitter → highlight errors (lua `operator`).
+    local lua_hi = vim.fs.joinpath(install_dir, 'queries', 'lua', 'highlights.scm')
+    local installed = require('nvim-treesitter').install(langs)
+    if vim.fn.filereadable(lua_hi) == 0 then
+      installed:wait(180000)
+    end
+
+    require('nvim-ts-autotag').setup()
+
+    vim.api.nvim_create_autocmd('FileType', {
+      callback = function(ev)
+        local ft = ev.match
+        local lang = vim.treesitter.language.get_lang(ft)
+        if not lang then
+          return
+        end
+        if vim.treesitter.query.get(lang, 'indents') then
+          vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+      end,
     })
   end,
 }

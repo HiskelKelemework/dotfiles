@@ -90,16 +90,16 @@ vim.opt.rtp:prepend(lazypath)
 -- Load plugins
 require('lazy').setup 'plugins'
 
--- setup folding to use nvim_treesitter
+-- Treesitter folds (nvim 0.12+; nvim_treesitter#foldexpr is legacy)
 vim.opt.foldmethod = 'expr'
-vim.opt.foldexpr = 'nvim_treesitter#foldexpr()'
+vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 vim.opt.foldenable = true
 vim.opt.foldlevelstart = 99
 
 require 'remap'
 
 -- THEME and TRANSPARENCY SETTINGS
-vim.cmd 'colorscheme rose-pine'
+vim.cmd 'colorscheme vscode'
 
 vim.api.nvim_set_hl(0, 'DiffAdd', {
   bg = '#093413',
@@ -126,6 +126,7 @@ vim.api.nvim_set_hl(0, 'DiffText', {
 vim.lsp.enable 'lua_ls'
 vim.lsp.enable 'vtsls'
 vim.lsp.enable 'rust_ls'
+vim.lsp.enable 'elixir_ls'
 
 -- This is copied from ChatGPT, works for now.
 vim.api.nvim_create_user_command('LspRestart', function()
