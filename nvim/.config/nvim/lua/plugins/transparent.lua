@@ -32,7 +32,7 @@ return {
       'FloatBorder',
       'TelescopeBorder',
       'TreesitterContext',
-      'ZenBg',
+      -- 'ZenBg',
     },
     -- table: additional groups that should be cleared
     extra_groups = {},

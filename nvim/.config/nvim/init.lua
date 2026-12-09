@@ -24,6 +24,8 @@ vim.opt.wrap = false -- Disable line wrap
 vim.opt.termguicolors = true -- Enable 24-bit RGB colors
 vim.opt.cursorline = true -- Highlight current line
 vim.opt.scrolloff = 8 -- Keep 8 lines above/below cursor
+vim.opt.splitright = true -- Open vertical splits to the right
+
 -- yank to vim register by default
 -- vim.opt.clipboard = 'unnamed' -- Sync with system clipboard
 
@@ -99,7 +101,7 @@ vim.opt.foldlevelstart = 99
 require 'remap'
 
 -- THEME and TRANSPARENCY SETTINGS
-vim.cmd 'colorscheme vscode'
+vim.cmd 'colorscheme catppuccin'
 
 vim.api.nvim_set_hl(0, 'DiffAdd', {
   bg = '#093413',
@@ -135,7 +137,7 @@ vim.api.nvim_create_user_command('LspRestart', function()
   local bufnr = vim.api.nvim_get_current_buf()
 
   for _, client in ipairs(vim.lsp.get_active_clients { bufnr = bufnr }) do
-    client.stop()
+    client.stop(client)
   end
 
   -- re-trigger LSP attach
