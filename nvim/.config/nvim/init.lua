@@ -3,7 +3,6 @@
 -- Set leader key to space for QWERTY-friendly access
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
-vim.g.autread = true -- Automatically detect file changes from outside and reload file
 -- vim.opt.cmdheight = 0 -- remove gap below nvim status bar
 vim.o.sessionoptions = 'blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions'
 
@@ -41,10 +40,6 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     vim.hl.on_yank()
   end,
 })
-
--- enable matchit to enhance brace/parenthesis matching
-vim.g.loaded_matchit = 1
-vim.cmd 'packadd matchit'
 
 -- Diagnostic Config
 -- See :help vim.diagnostic.Opts
@@ -125,6 +120,8 @@ vim.api.nvim_set_hl(0, 'DiffText', {
 })
 
 --------------------------------------------  LSP -----------------------------------------------------
+vim.lsp.config('*', { capabilities = require('cmp_nvim_lsp').default_capabilities() })
+
 vim.lsp.enable 'lua_ls'
 vim.lsp.enable 'vtsls'
 vim.lsp.enable 'rust_ls'

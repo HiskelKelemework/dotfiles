@@ -68,8 +68,8 @@ map('n', '<C-i>', '<C-i>zz', { desc = 'Jump forward in jump list and center curs
 
 -- go to last edited and last visually selected places with verticall centering
 map('n', 'gv', 'gvzz', { desc = 'Go to last visually selected sectionzzzz and center cursor vertically', remap = false })
--- I want to go back to normal mode because I want to see the fat cursor to know where I'm at
-map('n', 'gi', 'gizz<Esc>', { desc = 'Go to last edited line and center cursor vertically and go back to normal mode', remap = false })
+-- stay in normal mode because I want to see the fat cursor to know where I'm at
+map('n', 'gi', '`^zz', { desc = 'Go to last insert position and center cursor vertically', remap = false })
 
 -- move selected text up and down vertically
 map('v', 'K', ":m '<-2<CR>gv=gv")
@@ -82,7 +82,7 @@ map('n', 'J', 'mzJ`z')
 local opts = { noremap = true, silent = true }
 
 -- vim-fugitive keymappings
-map('n', '<leader>gs', ':g<cr>', opts) -- open git status
+map('n', '<leader>gs', ':Git<CR>', opts) -- open git status
 map('n', '<leader>ga', ':Git add %<CR>', opts) -- Stage current file
 map('v', '<leader>ga', ':Git add -p<CR>', opts) -- Stage selected hunk
 map('n', '<leader>gu', ':Git restore --staged %<CR>', opts) -- Unstage current file

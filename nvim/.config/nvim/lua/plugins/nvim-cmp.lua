@@ -92,11 +92,6 @@ return {
           { name = 'cmdline' },
         },
       })
-
-      -- Set up LSP capabilities
-      local capabilities = require('cmp_nvim_lsp').default_capabilities()
-      -- Example: Apply capabilities to your LSP servers
-      -- require("lspconfig").<your_lsp_server>.setup { capabilities = capabilities }
     end,
   },
 }
