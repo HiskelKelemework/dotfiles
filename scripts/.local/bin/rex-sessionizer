@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+# Rex version of tmux-sessionizer: same picker, but opens a Rex session.
+
+# close this picker's pane, and with it the picker window, however the script ends
+if [[ -n $REX_BLOCK ]]; then
+    trap 'rex block close "$REX_BLOCK"' EXIT
+fi
+
+if [[ $# -eq 1 ]]; then
+    selected=$1
+else
+    selected=$(find ~/Desktop/work ~/dotfiles ~/Desktop/streams ~/Desktop/odin -maxdepth 2 -type d | fzf)
+fi
+
+if [[ -z $selected ]]; then
+    exit 0
+fi
+
+selected_name=$(basename "$selected" | tr . _)
+
+fail() {
+    echo "rex-sessionizer: $1" >&2
+    read -rsn1 -p "Press any key to close."
+    exit 1
+}
+
+session_id=$(rex ls --json | jq -r --arg name "$selected_name" \
+    'first(.sessions[] | select(.label == $name) | .session_id) // empty') \
+    || fail "could not list Rex sessions"
+
+if [[ -z $session_id ]]; then
+    session_id=$(rex new "$selected_name" --cwd "$selected" --json | jq -er '.session_id') \
+        || fail "could not create session $selected_name"
+fi
+
+rex do session.select session_id="$session_id" \
+    || fail "could not switch to session $selected_name"
