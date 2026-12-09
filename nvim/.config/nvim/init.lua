@@ -136,7 +136,7 @@ vim.lsp.enable 'ocaml_ls'
 vim.api.nvim_create_user_command('LspRestart', function()
   local bufnr = vim.api.nvim_get_current_buf()
 
-  for _, client in ipairs(vim.lsp.get_active_clients { bufnr = bufnr }) do
+  for _, client in ipairs(vim.lsp.get_clients { bufnr = bufnr }) do
     client.stop(client)
   end
 
