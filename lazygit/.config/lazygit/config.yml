@@ -2,3 +2,7 @@ git:
   pagers:
     - pager: delta --dark --paging=never --line-numbers --navigate --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
       colorArg: always
+
+os:
+  editPreset: 'nvim'
+  edit: 'nvim {{filename}}'
