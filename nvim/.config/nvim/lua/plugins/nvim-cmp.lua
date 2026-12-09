@@ -54,6 +54,7 @@ return {
           end, { 'i', 's' }),
         },
         sources = cmp.config.sources {
+          { name = 'lazydev', group_index = 0 },
           { name = 'nvim_lsp', priority = 1000 },
           { name = 'luasnip', priority = 750 },
           { name = 'buffer', priority = 500, keyword_length = 3 },

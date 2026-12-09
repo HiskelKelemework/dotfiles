@@ -66,13 +66,13 @@ return {
     vim.keymap.set('n', '<leader>nm', function()
       swap.swap_next '@function.outer'
     end)
-    vim.keymap.set('n', '<leader>pa', function()
+    vim.keymap.set('n', '<leader>Na', function()
       swap.swap_previous '@parameter.inner'
     end)
-    vim.keymap.set('n', '<leader>p:', function()
+    vim.keymap.set('n', '<leader>N:', function()
       swap.swap_previous '@property.outer'
     end)
-    vim.keymap.set('n', '<leader>pm', function()
+    vim.keymap.set('n', '<leader>Nm', function()
       swap.swap_previous '@function.outer'
     end)
 
