@@ -127,6 +127,8 @@ vim.lsp.enable 'lua_ls'
 vim.lsp.enable 'vtsls'
 vim.lsp.enable 'rust_ls'
 vim.lsp.enable 'elixir_ls'
+vim.lsp.enable 'ols'
+vim.lsp.enable 'ocaml_ls'
 
 -- This is copied from ChatGPT, works for now.
 vim.api.nvim_create_user_command('LspRestart', function()

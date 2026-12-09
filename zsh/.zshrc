@@ -81,4 +81,21 @@ PROMPT='%F{green}%3~%f $(prompt_git) %# '
 # [end] ------------
 
 # opencode
-export PATH=/Users/hiskelkelemework/.opencode/bin:$PATH
+export PATH="/Users/hiskelkelemework/.opencode/bin:$PATH"
+export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
+export PATH="/Users/hiskelkelemework/Desktop/odin/Odin:$PATH"
+export PATH="/opt/homebrew/opt/helix/bin:$PATH"
+export PATH="/Users/hiskelkelemework/Desktop/streams/odin/ols:$PATH"
+
+export LDFLAGS="-L/opt/homebrew/opt/llvm/lib"
+export CPPFLAGS="-I/opt/homebrew/opt/llvm/include"
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
+
+
+# BEGIN opam configuration
+# This is useful if you're using opam as it adds:
+#   - the correct directories to the PATH
+#   - auto-completion for the opam binary
+# This section can be safely removed at any time if needed.
+[[ ! -r '/Users/hiskelkelemework/.opam/opam-init/init.zsh' ]] || source '/Users/hiskelkelemework/.opam/opam-init/init.zsh' > /dev/null 2> /dev/null; true
+# END opam configuration
