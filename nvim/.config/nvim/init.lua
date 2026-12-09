@@ -92,6 +92,13 @@ vim.cmd 'colorscheme catppuccin'
 --------------------------------------------  LSP -----------------------------------------------------
 vim.lsp.config('*', { capabilities = require('cmp_nvim_lsp').default_capabilities() })
 
+vim.api.nvim_create_autocmd('LspAttach', {
+  group = vim.api.nvim_create_augroup('lsp-keymaps', { clear = true }),
+  callback = function(ev)
+    vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { buffer = ev.buf, desc = 'LSP: [G]oto [D]efinition' })
+  end,
+})
+
 vim.lsp.enable 'lua_ls'
 vim.lsp.enable 'vtsls'
 vim.lsp.enable 'rust_ls'
